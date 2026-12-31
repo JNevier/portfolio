@@ -25,7 +25,7 @@ describe('Projects (home page)', () => {
     renderProjects()
 
     expect(
-      screen.getByRole('link', { name: 'View all projects (4)' }),
+      screen.getByRole('link', { name: 'View all projects (5)' }),
     ).toHaveAttribute('href', '/projects')
   })
 })
