@@ -121,9 +121,11 @@ export const projects: Project[] = [
         href: 'https://github.com/KRMeeag/second-vision/tree/main',
       },
     ],
-    // Replace with a real screenshot or photo later
-    screenshot: '/projects/second-vision.png',
-    screenshotAlt: 'Team Innovision logo, the team behind Second Vision',
+    // The team's poster, widened to 16:9. Replace with a photo of the device later.
+    screenshot: '/projects/second-vision.webp',
+    screenshotAlt:
+      'Second Vision poster showing the smart glasses and their compute module',
+    imageFit: 'cover',
     caseStudy: {
       subtitle: 'Smart Glasses for the Visually Impaired',
       overview: [
