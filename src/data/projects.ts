@@ -268,4 +268,30 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: 'little-lemon-api',
+    title: 'Little Lemon API',
+    summary: 'A Django REST back end for a restaurant menu and table bookings.',
+    role: 'Back-End Developer',
+    period: '2026',
+    status: 'Completed',
+    types: ['back-end'],
+    stack: ['Python', 'Django', 'Django REST Framework', 'djoser', 'MySQL', 'Bruno'],
+    bullets: [
+      'Built a menu API to list, add, edit and delete items.',
+      'Built a table booking API that requires a login token.',
+      'Added user registration and token login with djoser, on a MySQL database.',
+      'Wrote tests for the menu model and the menu list endpoint.',
+    ],
+    links: [{ label: 'Code', href: 'https://github.com/JNevier/little-lemon-api' }],
+    // 'cover' because the image is already 16:9, so nothing is cut off.
+    screenshot: '/projects/little-lemon-api.webp',
+    screenshotAlt: 'Bruno showing a successful request for the Little Lemon menu list.',
+    imageFit: 'cover',
+    caseStudy: {
+      overview: [
+        'Little Lemon API is the back end for a fictional restaurant, built as the capstone of the Meta Back-End Developer Professional Certificate. It is a separate project from the Little Lemon front-end app and is not connected to it.',
+      ],
+    },
+  },
 ]

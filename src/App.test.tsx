@@ -60,7 +60,8 @@ describe('routes', () => {
     for (const project of projects) {
       expect(
         screen.getByRole('link', {
-          name: new RegExp(`case study.*${project.title}`, 'i'),
+          // $ stops "Little Lemon" from also matching "Little Lemon API".
+          name: new RegExp(`case study\\s*about ${project.title}$`, 'i'),
         }),
       ).toHaveAttribute('href', `/projects/${project.slug}`)
     }

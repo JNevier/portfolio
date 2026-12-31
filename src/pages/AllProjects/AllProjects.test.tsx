@@ -72,10 +72,10 @@ describe('AllProjects', () => {
 
     const group = screen.getByRole('group', { name: 'Filter projects by type' })
     expect(within(group).getAllByRole('button').map((b) => b.textContent)).toEqual([
-      'All 4',
+      'All 5',
       'Full-Stack 1',
       'Front-End 2',
-      'Back-End 0',
+      'Back-End 1',
       'IoT 1',
       'Thesis 1',
     ])
@@ -90,7 +90,7 @@ describe('AllProjects', () => {
       screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent),
     ).toEqual(['StudySpot PH', 'Little Lemon'])
     expect(screen.getByTestId('search')).toHaveTextContent('?type=front-end')
-    expect(screen.getByRole('status')).toHaveTextContent('Showing 2 of 4 projects')
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 2 of 5 projects')
     expect(screen.queryByText('More projects on the way')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^Front-End/ })).toHaveAttribute(
       'aria-pressed',
@@ -104,24 +104,41 @@ describe('AllProjects', () => {
     // Back to All removes ?type from the URL.
     await userEvent.click(screen.getByRole('button', { name: /^All/ }))
     expect(screen.getByTestId('search')).toBeEmptyDOMElement()
-    expect(screen.getAllByRole('article')).toHaveLength(4)
+    expect(screen.getAllByRole('article')).toHaveLength(5)
   })
 
-  it('shows only the empty dashed box for Back-End', () => {
+  it('shows only the API project for Back-End', () => {
     renderAt('/projects?type=back-end')
 
-    expect(screen.queryByRole('article')).not.toBeInTheDocument()
-    expect(screen.getByText('No Back-End projects yet')).toBeInTheDocument()
     expect(
-      screen.getByText('This is where they will go when I build one.'),
-    ).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('Showing 0 of 4 projects')
+      screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent),
+    ).toEqual(['Little Lemon API'])
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 1 of 5 projects')
+  })
+
+  it('shows the empty dashed box for a type with no projects', () => {
+    // Every type has a project now, so take the back-end one out for this test.
+    const index = projects.findIndex((p) => p.slug === 'little-lemon-api')
+    const [api] = projects.splice(index, 1)
+
+    try {
+      renderAt('/projects?type=back-end')
+
+      expect(screen.queryByRole('article')).not.toBeInTheDocument()
+      expect(screen.getByText('No Back-End projects yet')).toBeInTheDocument()
+      expect(
+        screen.getByText('This is where they will go when I build one.'),
+      ).toBeInTheDocument()
+      expect(screen.getByRole('status')).toHaveTextContent('Showing 0 of 4 projects')
+    } finally {
+      projects.splice(index, 0, api)
+    }
   })
 
   it('shows every project for an unknown ?type value', () => {
     renderAt('/projects?type=not-a-type')
 
-    expect(screen.getAllByRole('article')).toHaveLength(4)
+    expect(screen.getAllByRole('article')).toHaveLength(5)
     expect(screen.getByRole('button', { name: /^All/ })).toHaveAttribute(
       'aria-pressed',
       'true',
